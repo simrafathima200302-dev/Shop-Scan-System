@@ -1,13 +1,15 @@
 import { db } from "./db";
 import { products, users } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 async function seed() {
-  console.log("Seeding database...");
+  console.log("Resetting admin user...");
   
-  const existingUsers = await db.select().from(users);
-  if (existingUsers.length === 0) {
-    await db.insert(users).values({ username: "admin", password: "password" });
-  }
+  // Delete existing admin to ensure fresh start
+  await db.delete(users).where(eq(users.username, "admin"));
+  
+  // Insert definitive admin
+  await db.insert(users).values({ username: "admin", password: "password123" });
   
   const existingProducts = await db.select().from(products);
   if (existingProducts.length === 0) {
@@ -27,7 +29,7 @@ async function seed() {
     ]);
   }
   
-  console.log("Database seeded successfully.");
+  console.log("Admin user 'admin' with password 'password123' is now ready.");
   process.exit(0);
 }
 
