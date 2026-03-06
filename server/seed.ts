@@ -3,12 +3,12 @@ import { products, users } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 async function seed() {
-  console.log("Resetting admin user...");
+  console.log("Forcing admin reset...");
   
   // Delete existing admin to ensure fresh start
   await db.delete(users).where(eq(users.username, "admin"));
   
-  // Insert definitive admin
+  // Insert definitive admin with simple password
   await db.insert(users).values({ username: "admin", password: "password123" });
   
   const existingProducts = await db.select().from(products);
@@ -29,7 +29,9 @@ async function seed() {
     ]);
   }
   
-  console.log("Admin user 'admin' with password 'password123' is now ready.");
+  console.log("Admin account is READY.");
+  console.log("Username: admin");
+  console.log("Password: password123");
   process.exit(0);
 }
 
