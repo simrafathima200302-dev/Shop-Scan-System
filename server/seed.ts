@@ -18,12 +18,20 @@ async function seed() {
         name: "Silk Saree",
         price: 1500,
         description: "Traditional silk saree with intricate design.",
+        category: "Clothing",
+        colors: "Red, Gold",
+        sizes: "Free Size",
+        stockStatus: "In Stock",
         imageUrl: "https://images.unsplash.com/photo-1583391733958-65e2772371de?w=500&h=500&fit=crop"
       },
       {
         name: "Cotton Saree",
         price: 800,
         description: "Comfortable and light daily wear saree.",
+        category: "Clothing",
+        colors: "Blue, White",
+        sizes: "Free Size",
+        stockStatus: "In Stock",
         imageUrl: "https://images.unsplash.com/photo-1610189013532-8ba34f9a0c79?w=500&h=500&fit=crop"
       }
     ]);

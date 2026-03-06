@@ -25,6 +25,17 @@ export default function Scanner() {
 
       const onScanSuccess = (decodedText: string) => {
         try {
+          // If it's a JSON string from our new advanced QR
+          if (decodedText.startsWith("{")) {
+            const data = JSON.parse(decodedText);
+            // If it's an ID encoded in the JSON
+            if (data.id) {
+              scannerRef.current?.clear();
+              setLocation(`/product/${data.id}`);
+              return;
+            }
+          }
+
           const url = new URL(decodedText);
           // Check if it's a product URL for our app
           if (url.pathname.startsWith("/product/")) {

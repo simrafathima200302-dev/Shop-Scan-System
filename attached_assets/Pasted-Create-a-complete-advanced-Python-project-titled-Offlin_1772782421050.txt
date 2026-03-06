@@ -1,0 +1,135 @@
+Create a complete advanced Python project titled:
+
+"Offline QR Code Smart Shopping System with Internet Product Image Fetching"
+
+IMPORTANT:
+The system must generate QR codes for every product and automatically fetch product images from the internet.
+
+-------------------------------------------------- TECHNOLOGY REQUIREMENTS --------------------------------------------------
+Use only:
+
+Python
+Tkinter (GUI)
+qrcode
+Pillow
+requests (for fetching product images)
+io
+os
+datetime
+Do NOT use Flask or Django.
+Keep everything in a single Python file.
+
+-------------------------------------------------- PROJECT FEATURES --------------------------------------------------
+GUI Application:
+Create a Tkinter window.
+
+Title: "Advanced QR Smart Shopping System"
+
+Window size around 600x700.
+
+Add labeled input fields for:
+
+Product Name
+Price
+Category
+Colours (comma separated)
+Sizes (comma separated)
+Stock Status
+Similar Products (comma separated)
+Add buttons:
+
+Generate Single Product QR
+Generate 50 Bulk Products
+--------------------------------------------------
+PRODUCT IMAGE FETCHING FROM INTERNET
+--------------------------------------------------
+When generating a product:
+
+Automatically fetch a product image from internet using requests.
+
+Use Unsplash source API like:
+https://source.unsplash.com/400x400/?<product name>
+
+Download the image.
+
+Save the image inside folder "Product_Images".
+
+Display the image in GUI preview.
+
+If image fails, show placeholder image.
+
+--------------------------------------------------
+QR CODE GENERATION
+--------------------------------------------------
+For every product (single or bulk):
+
+Encode inside QR:
+
+Product Name
+Price
+Category
+Colours
+Sizes
+Stock Status
+Similar Products
+Image file path
+Generated Date
+Save QR as PNG inside folder "Bulk_QR_Codes".
+
+Create folders automatically if not exist:
+
+Bulk_QR_Codes
+Product_Images
+--------------------------------------------------
+BULK GENERATOR (50 PRODUCTS)
+--------------------------------------------------
+When user clicks bulk button:
+
+Automatically generate 50 products.
+Product name format: Product_1 to Product_50
+Price: 500 + i*15
+Category: Clothing
+Colours: Red, Blue, Black
+Sizes: S, M, L, XL
+Stock Status: In Stock
+Similar products: next 3 product names
+Fetch image for each product from internet
+Generate QR for each product
+Save everything properly
+Show success message after completion.
+
+-------------------------------------------------- CODING RULES --------------------------------------------------
+Write clean, properly structured code.
+Add comments for each major section.
+Add basic error handling.
+Make it beginner-friendly.
+Use functions properly.
+Keep everything in single runnable file.
+-------------------------------------------------- OUTPUT FORMAT --------------------------------------------------
+Provide:
+
+Complete runnable Python code.
+Short explanation of how the system works.
+Installation instructions: pip install qrcode pillow requests
+Run instructions: python filename.py
+Do not skip any feature.
+Generate full working production-level code.
+
+Thinking...
+Response interrupted.
+
+create a dashbord also to show cart,admin,products available
+
+I'll help you create an e-commerce dashboard with cart, admin panel, and products display. Let me plan and build this step by step.
+
+Plan
+Create database schema for products, cart, and orders
+Initialize Vite React application with TypeScript
+Setting up Bolt Database client
+Writing
+src/components/Cart.tsx
+Create product listing component
+Create shopping cart component
+Create admin panel for product management
+Build authentication UI (login/register)
+Test and build the application

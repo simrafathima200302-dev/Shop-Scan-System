@@ -9,28 +9,37 @@ export default function Dashboard() {
   const { data: orders, isLoading: isLoadingOrders, refetch } = useOrders();
   const [activeTab, setActiveTab] = useState<'products' | 'orders'>('orders');
 
-  const handleDownloadQR = (productId: number, productName: string) => {
-    const svg = document.getElementById(`qr-${productId}`);
+  const handleDownloadQR = (product: any) => {
+    const svg = document.getElementById(`qr-${product.id}`);
     if (svg) {
       const svgData = new XMLSerializer().serializeToString(svg);
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
       const img = new Image();
       img.onload = () => {
-        canvas.width = img.width + 40;
-        canvas.height = img.height + 60;
+        canvas.width = 300;
+        canvas.height = 400;
         if(ctx) {
             ctx.fillStyle = "white";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 20, 20);
+            ctx.drawImage(img, 25, 25, 250, 250);
+            
             ctx.fillStyle = "black";
-            ctx.font = "16px sans-serif";
+            ctx.font = "bold 20px sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText(productName, canvas.width/2, canvas.height - 15);
+            ctx.fillText(product.name, canvas.width/2, 310);
+            
+            ctx.font = "bold 24px sans-serif";
+            ctx.fillStyle = "#2563eb"; // primary color
+            ctx.fillText(`₹${product.price}`, canvas.width/2, 345);
+            
+            ctx.font = "14px sans-serif";
+            ctx.fillStyle = "#64748b";
+            ctx.fillText(product.category, canvas.width/2, 375);
         }
         const pngFile = canvas.toDataURL("image/png");
         const downloadLink = document.createElement("a");
-        downloadLink.download = `QR_${productName.replace(/\s+/g, "_")}.png`;
+        downloadLink.download = `QR_${product.name.replace(/\s+/g, "_")}.png`;
         downloadLink.href = `${pngFile}`;
         downloadLink.click();
       };
@@ -175,7 +184,7 @@ export default function Dashboard() {
                             </div>
                             <div>
                               <p className="font-bold text-slate-900">{product.name}</p>
-                              <p className="text-xs text-slate-500 truncate max-w-[200px]">{product.description}</p>
+                              <p className="text-[10px] text-slate-400 font-bold uppercase tracking-tight">{product.category}</p>
                             </div>
                           </div>
                         </td>
@@ -184,14 +193,22 @@ export default function Dashboard() {
                           <div className="bg-white p-2 rounded border border-slate-200 inline-block">
                             <QRCodeSVG 
                               id={`qr-${product.id}`}
-                              value={productUrl} 
+                              value={JSON.stringify({
+                                id: product.id,
+                                name: product.name,
+                                price: product.price,
+                                category: product.category,
+                                colors: product.colors,
+                                sizes: product.sizes,
+                                stockStatus: product.stockStatus
+                              })} 
                               size={64}
                             />
                           </div>
                         </td>
                         <td className="px-6 py-4 text-right">
                           <button 
-                            onClick={() => handleDownloadQR(product.id, product.name)}
+                            onClick={() => handleDownloadQR(product)}
                             className="inline-flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors font-medium text-xs"
                           >
                             <Download className="w-4 h-4" />

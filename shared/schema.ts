@@ -13,6 +13,11 @@ export const products = pgTable("products", {
   name: text("name").notNull(),
   price: integer("price").notNull(),
   description: text("description").notNull(),
+  category: text("category").notNull().default("General"),
+  colors: text("colors").notNull().default(""),
+  sizes: text("sizes").notNull().default(""),
+  stockStatus: text("stock_status").notNull().default("In Stock"),
+  similarProducts: text("similar_products").notNull().default(""),
   imageUrl: text("image_url").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });

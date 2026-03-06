@@ -66,13 +66,33 @@ export default function Product() {
           </div>
           
           <div className="p-6 md:p-8">
-            <div className="flex justify-between items-start mb-4">
+            <div className="flex justify-between items-start mb-2">
               <h1 className="text-3xl font-display font-bold text-foreground">{product.name}</h1>
               <span className="text-2xl font-bold text-primary">₹{product.price}</span>
             </div>
             
+            <div className="flex flex-wrap gap-2 mb-6">
+              <span className="px-3 py-1 bg-slate-100 rounded-full text-xs font-bold text-slate-600 uppercase tracking-wider">{product.category}</span>
+              <span className="px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-bold uppercase tracking-wider">{product.stockStatus}</span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 mb-8">
+              {product.colors && (
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                  <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">Colours</p>
+                  <p className="text-sm font-medium">{product.colors}</p>
+                </div>
+              )}
+              {product.sizes && (
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
+                  <p className="text-[10px] uppercase font-bold text-slate-400 mb-1">Sizes</p>
+                  <p className="text-sm font-medium">{product.sizes}</p>
+                </div>
+              )}
+            </div>
+            
             <div className="prose prose-slate mb-8 max-w-none text-muted-foreground">
-              <p>{product.description}</p>
+              <p className="leading-relaxed">{product.description}</p>
             </div>
             
             <div className="space-y-4 pt-6 border-t border-border">
